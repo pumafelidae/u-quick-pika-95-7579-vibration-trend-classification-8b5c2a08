@@ -455,7 +455,8 @@ def main():
         data = json.load(f)
     label, onset = analyze(data['timestamps'], data['values'])
     os.makedirs(outp, exist_ok=True)
-    with open(os.path.join(outp, name), 'w') as f:
+    stem = name[:-3] if name.endswith('.in') else name
+    with open(os.path.join(outp, stem + '.out'), 'w') as f:
         json.dump({'label': label, 'onset_time': onset}, f)
         f.write('\n')
 
