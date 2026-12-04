@@ -19,7 +19,8 @@ def A(t,v):
   if 2<=c<=5 and M(Y[nn-c:])>=hist+.15 and nn-c>0 and T[-1]-(T[nn-c-1]+T[nn-c])/2<7:return'insufficient_data',None
   return'no_change',None
  rk=bs[1];pr=R[:rk];po=R[rk:];pm=M(pr);qm=M(po);np=len(po);p1=M(po[:max(1,np//3)]);p2=M(po[np//3:2*np//3]);p3=M(po[2*np//3:])
- t25=next((Q[i]for i in range(m)if R[i]>pm+.25*(p3-pm)),None);t75=next((Q[i]for i in range(m)if R[i]>pm+.75*(p3-pm)),None)
+ a25=pm+.25*(p3-pm);a75=pm+.75*(p3-pm)
+ t25=next((Q[i]for i in range(m)if R[i]>a25),None);t75=next((Q[i]for i in range(m)if R[i]>a75),None)
  tr=None if t25 is None or t75 is None else t75-t25
  rise_ok=False;rise_on=None
  if(tr is not None and tr>10 and p3>pm+.2)or(p3>p2+.08 and p3>pm+.2):
