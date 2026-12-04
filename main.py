@@ -447,7 +447,7 @@ def analyze(t, v):
 def main():
     inp = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
     outp = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
-    files = [f for f in os.listdir(inp) if f.endswith('.json')]
+    files = [f for f in os.listdir(inp) if f.endswith('.in') or f.endswith('.json')]
     if not files:
         return
     name = files[0]
